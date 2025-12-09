@@ -21,7 +21,7 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql://population:population@db:5432/population
-      SOURCE: stat
+      SOURCE: wiki
     depends_on:
       db:
         condition: service_healthy

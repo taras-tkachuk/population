@@ -13,8 +13,8 @@ docker-compose up print_data
 
 ## Налаштування
 
-- `DATABASE_URL` — підключення до Postgres (за замовчуванням використовується сервіс `db` з compose).
 - `SOURCE` — джерело даних: `wiki` (за замовчуванням) або `stat` для statisticstimes.com.
+- Змінювати `SOURCE` в docker-compose.yml файлі.
 
 ## Що робить
 

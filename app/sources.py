@@ -62,14 +62,14 @@ class StatisticsTimesSource(DataSource):
             timeout=30,
             headers={"User-Agent": "Mozilla/5.0 (compatible; population-bot/0.1)"},
         )
-        soup = BeautifulSoup(html, "html.parser")
+        soup = BeautifulSoup(html.text, "html.parser")
         table = soup.find("table", {"id": "table_id"})
         if not table:
             raise RuntimeError("Data table not found on StatisticsTimes page")
 
         records: List[CountryRecord] = []
         rows = table.find_all("tr")
-        for row in rows[2:]:
+        for row in rows[2:-1]:
             cells = row.find_all(["td"])
             name = cells[0].text.strip()
             population = cells[3].text.strip().replace(",", "")
