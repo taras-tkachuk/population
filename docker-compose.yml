@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: population
+      POSTGRES_PASSWORD: population
+      POSTGRES_DB: population
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U population"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://population:population@db:5432/population
+      SOURCE: stat
+    depends_on:
+      db:
+        condition: service_healthy
+
+  get_data:
+    extends:
+      service: app
+    command: ["python", "-m", "app.main", "get_data"]
+
+  print_data:
+    extends:
+      service: app
+    command: ["python", "-m", "app.main", "print_data"]
+
+volumes:
+  postgres_data:
+
